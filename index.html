@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupola per telescopio · progetto di Matteo · ID Lab</title>
+<meta name="description" content="Una mini cupola a tre gusci, da stampare in 3D, che protegge uno smart telescope compatto. Progetto di Matteo per ID Lab: STL e STEP liberi (CC BY 4.0).">
+<meta property="og:title" content="Cupola per telescopio, da stampare in 3D">
+<meta property="og:description" content="Tre gusci che si aprono come petali. Progetto di Matteo · ID Lab · file liberi CC BY 4.0.">
+<meta property="og:image" content="https://dinobaldi.github.io/cupola-telescopio/img/render-2.jpg">
+<meta property="og:url" content="https://dinobaldi.github.io/cupola-telescopio/">
+<meta name="theme-color" content="#0b1016">
+<link rel="icon" type="image/svg+xml" href="img/logo.svg">
+<style>
+:root { --fondo:#0b1016; --carta:rgba(255,255,255,.035); --bordo:rgba(148,163,184,.16); --testo:#e6edf3; --tenue:#93a1b0;
+        --accento:#fb923c; --ambra:#fbbf24; --menta:#5eead4;
+        --mono: ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--testo); background:var(--fondo);
+       line-height:1.6; -webkit-font-smoothing:antialiased; }
+body::before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background-image:linear-gradient(var(--bordo) 1px,transparent 1px),linear-gradient(90deg,var(--bordo) 1px,transparent 1px);
+  background-size:44px 44px; opacity:.35;
+  mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%);
+  -webkit-mask-image:radial-gradient(ellipse 90% 70% at 50% 0%,#000 30%,transparent 75%); }
+body::after { content:""; position:fixed; z-index:-1; pointer-events:none; width:900px; height:600px; left:50%; top:-320px;
+  transform:translateX(-50%); background:radial-gradient(closest-side,rgba(251,146,60,.16),rgba(251,191,36,.07) 55%,transparent); }
+a { color:inherit; }
+.contenitore { max-width:1080px; margin:0 auto; padding:0 24px; }
+header.barra { display:flex; align-items:center; justify-content:space-between; padding:22px 0; }
+.marchio { display:inline-flex; align-items:center; gap:10px; text-decoration:none; font-family:var(--mono); font-weight:700; letter-spacing:.06em; font-size:15px; }
+.marchio img { width:30px; height:30px; }
+.marchio .punto { color:var(--menta); }
+nav a { font-family:var(--mono); font-size:13px; color:var(--tenue); text-decoration:none; margin-left:22px; }
+nav a:hover { color:var(--accento); }
+.etichetta { font-family:var(--mono); font-size:12.5px; color:var(--accento); letter-spacing:.12em; text-transform:uppercase; }
+.etichetta::before { content:"// "; color:var(--tenue); }
+.eroe { padding:48px 0 30px; }
+h1 { font-size:clamp(2.4rem,6.5vw,4.4rem); line-height:1.03; margin:14px 0 18px; letter-spacing:-.035em; font-weight:750; }
+h1 .grad { background:linear-gradient(92deg,var(--accento),var(--ambra)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.sotto { font-size:clamp(1.05rem,2.2vw,1.22rem); color:var(--tenue); max-width:700px; margin:0; }
+.sotto b { color:var(--testo); font-weight:600; }
+.azioni { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.azioni a, .file a.scarica { font-family:var(--mono); font-size:13px; text-decoration:none; padding:9px 15px; border-radius:10px;
+  border:1px solid var(--bordo); background:rgba(255,255,255,.03); transition:border-color .15s,color .15s; }
+.azioni a:hover, .file a.scarica:hover { border-color:var(--accento); color:var(--accento); }
+.azioni a.primario { background:color-mix(in srgb,var(--accento) 14%,transparent); border-color:color-mix(in srgb,var(--accento) 45%,transparent); color:var(--accento); }
+.video { margin:34px 0 0; border-radius:16px; overflow:hidden; border:1px solid var(--bordo); background:#05080c;
+  box-shadow:0 30px 80px -40px color-mix(in srgb,var(--accento) 70%,transparent); }
+.video video { display:block; width:100%; aspect-ratio:16/9; background:#05080c; }
+.dida { font-family:var(--mono); font-size:11.5px; color:var(--tenue); margin-top:8px; }
+section { padding:46px 0 10px; }
+h2 { font-size:1.6rem; letter-spacing:-.02em; margin:8px 0 18px; font-weight:700; }
+p.testo { color:#c3ccd6; max-width:760px; margin:0 0 14px; }
+.tre { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:18px; }
+.due { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:18px; }
+figure { margin:0; }
+figure img, figure video { width:100%; display:block; border-radius:12px; border:1px solid var(--bordo); background:#05080c; }
+figure figcaption { font-family:var(--mono); font-size:11.5px; color:var(--tenue); margin-top:8px; }
+figure figcaption b { color:var(--accento); font-weight:500; }
+a.zoom { display:block; cursor:zoom-in; }
+.punti { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px; color:#c3ccd6; max-width:780px; }
+.punti li::before { content:"›"; color:var(--accento); font-family:var(--mono); margin-right:9px; font-weight:700; }
+.punti code, p code { font-family:var(--mono); font-size:.88em; color:var(--ambra); }
+.affianca { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:30px; align-items:center; }
+.linea { border-left:2px solid color-mix(in srgb,var(--accento) 55%,transparent); padding-left:18px; display:grid; gap:14px; margin-top:6px; }
+.linea div b { display:block; font-family:var(--mono); font-size:12px; color:var(--accento); letter-spacing:.08em; text-transform:uppercase; font-weight:500; }
+.linea div span { color:#c3ccd6; }
+.galleria { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.galleria img { aspect-ratio:16/9; object-fit:cover; }
+.file { display:grid; gap:10px; margin-top:16px; }
+.file .riga { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:14px; align-items:center; padding:12px 16px;
+  border:1px solid var(--bordo); border-radius:12px; background:var(--carta); }
+.file .riga b { font-weight:600; } .file .riga small { display:block; color:var(--tenue); font-size:.86rem; }
+.file .mis { font-family:var(--mono); font-size:12px; color:var(--tenue); white-space:nowrap; }
+.file h3 { font-family:var(--mono); font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--accento); margin:18px 0 0; font-weight:500; }
+.nota { color:var(--tenue); font-size:.92rem; margin-top:12px; max-width:780px; }
+.licenza { padding:22px; border-radius:16px; border:1px solid var(--bordo); background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015)); position:relative; overflow:hidden; }
+.licenza::before { content:""; position:absolute; inset:0 0 auto 0; height:2px; background:var(--accento); opacity:.8; }
+.licenza blockquote { margin:12px 0; padding:10px 14px; border-radius:10px; background:rgba(0,0,0,.25); font-family:var(--mono); font-size:13px; color:var(--ambra); }
+footer { border-top:1px solid var(--bordo); margin-top:56px; padding:28px 0 40px; color:var(--tenue); font-size:13.5px;
+  display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between; font-family:var(--mono); }
+footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:var(--accento); }
+@media (max-width:860px) { .tre, .galleria { grid-template-columns:repeat(2,minmax(0,1fr)); } .affianca { grid-template-columns:1fr; } }
+@media (max-width:560px) { nav { display:none; } .tre, .due, .galleria { grid-template-columns:1fr; } .file .riga { grid-template-columns:1fr auto; } .file .mis { display:none; } }
+</style>
+</head>
+<body>
+<div class="contenitore">
+  <header class="barra">
+    <a class="marchio" href="https://id-lab.tech/"><img src="img/id-lab.svg" alt="">ID<span class="punto">·</span>LAB</a>
+    <nav aria-label="Sezioni"><a href="#com-e-fatta">com'è fatta</a><a href="#galleria">galleria</a><a href="#scarica">scarica</a><a href="#stampa">stampa</a></nav>
+  </header>
+
+  <main>
+    <section class="eroe">
+      <div class="etichetta">progetto di Matteo · design e stampa 3D</div>
+      <h1>Una cupola<br><span class="grad">per il telescopio.</span></h1>
+      <p class="sotto">Tre gusci stampati in 3D che si aprono come petali e proteggono uno <b>smart telescope compatto</b>
+        lasciato all'aperto. Disegnata da <b>Matteo</b>, 18 anni: dalla prima scena in Blender al modello meccanico in Onshape.
+        Tutti i file sono liberi.</p>
+      <div class="azioni">
+        <a class="primario" href="#scarica">Scarica STL e STEP ↓</a>
+        <a href="https://github.com/dinobaldi/cupola-telescopio" target="_blank" rel="noopener">GitHub ↗</a>
+        <a href="#licenza">CC BY 4.0</a>
+      </div>
+      <div class="video">
+        <video src="video/cupola-telescopio.mp4" poster="video/poster.jpg" controls muted playsinline preload="metadata"></video>
+      </div>
+      <div class="dida">lo spot della cupola, girato in Blender e montato in DaVinci Resolve · 1 minuto</div>
+    </section>
+
+    <section id="com-e-fatta">
+      <div class="etichetta">com'è fatta</div>
+      <h2>Tre gusci, un solo asse</h2>
+      <p class="testo">Una base, l'<b>abbracciatore</b>, avvolge il telescopio e porta due torrette. Fra le torrette passa l'asse su cui
+        ruotano tre gusci concentrici: chiusi, si distendono e formano la cupola; aperti, scorrono uno dentro l'altro e lasciano
+        libero il cielo. Niente tetto da sollevare, niente guide: solo rotazioni.</p>
+      <div class="tre">
+        <figure><a class="zoom" href="img/vista-chiusa.jpg"><img src="img/vista-chiusa.jpg" alt="Cupola chiusa: i tre gusci distesi coprono il telescopio" loading="lazy"></a><figcaption><b>chiusa</b> · i gusci coprono tutto</figcaption></figure>
+        <figure><a class="zoom" href="img/vista-semiaperta.jpg"><img src="img/vista-semiaperta.jpg" alt="Cupola a metà apertura" loading="lazy"></a><figcaption><b>a metà</b> · i gusci ruotano</figcaption></figure>
+        <figure><a class="zoom" href="img/vista-aperta.jpg"><img src="img/vista-aperta.jpg" alt="Cupola aperta: i gusci impilati" loading="lazy"></a><figcaption><b>aperta</b> · i gusci impilati</figcaption></figure>
+      </div>
+      <div class="due">
+        <figure><video src="video/apertura-gusci.mp4" poster="img/apertura-poster.jpg" autoplay muted loop playsinline></video><figcaption>l'apertura, animata dai file STL di questa pagina</figcaption></figure>
+        <figure><a class="zoom" href="img/vista-aperta-retro.jpg"><img src="img/vista-aperta-retro.jpg" alt="Cupola aperta vista da dietro con l'ingombro del telescopio" loading="lazy"></a><figcaption>aperta, vista da dietro, con l'ingombro del telescopio</figcaption></figure>
+      </div>
+      <ul class="punti">
+        <li>Modello <b>parametrico</b>: spessore delle pareti, dente di battuta, gioco tra i gusci sono variabili
+          (<code>#Spessore = 5 mm</code>, <code>#Dente = 3,5 mm</code>, <code>#Offset = 0,5 mm</code>): si adatta cambiando un numero.</li>
+        <li>I gusci hanno un <b>dente di battuta</b> sui bordi, così chiusi si sovrappongono e non lasciano fessure.</li>
+        <li>Nel modello c'è lo spazio per un <b>servomotore</b> e per un <b>power bank</b>, per l'apertura motorizzata.</li>
+        <li>Ingombro da chiusa: circa 35 × 32 × 39 cm, telescopio compreso.</li>
+      </ul>
+    </section>
+
+    <section id="processo">
+      <div class="etichetta">dal render al CAD</div>
+      <h2>Come è nata</h2>
+      <div class="affianca">
+        <figure><a class="zoom" href="img/esploso.jpg"><img src="img/esploso.jpg" alt="Esploso della cupola: base, torrette e tre gusci" loading="lazy"></a><figcaption>esploso: base, torrette gialle e i tre gusci</figcaption></figure>
+        <div class="linea">
+          <div><b>novembre 2025 · Blender</b><span>L'idea prende forma in una scena 3D: il telescopio su un treppiede, una roccia, il cielo stellato,
+            la cupola chiusa, aperta e a metà. Dai render nasce uno spot video montato in DaVinci Resolve.</span></div>
+          <div><b>gennaio–febbraio 2026 · Onshape</b><span>Dalla scena al progetto meccanico: un part studio con 344 operazioni,
+            variabili per gli spessori e i giochi, cerniere, sedi per servo e power bank, un assieme con i gusci vincolati sull'asse.</span></div>
+          <div><b>febbraio 2026 · stampa</b><span>I primi pezzi preparati per lo slicer: la base e il guscio esterno.</span></div>
+          <div><b>dicembre 2026 · open source</b><span>Tutti i file pubblicati con licenza libera, per chi vuole stamparla o migliorarla.</span></div>
+        </div>
+      </div>
+      <div class="tre">
+        <figure><a class="zoom" href="img/onshape-part-studio.jpg"><img src="img/onshape-part-studio.jpg" alt="Part studio in Onshape con le variabili e la base" loading="lazy" style="aspect-ratio:1;object-fit:cover;object-position:top"></a><figcaption>Onshape · part studio e variabili</figcaption></figure>
+        <figure><a class="zoom" href="img/onshape-base.jpg"><img src="img/onshape-base.jpg" alt="La base abbracciatore con le due torrette gialle" loading="lazy" style="aspect-ratio:1;object-fit:cover"></a><figcaption>Onshape · la base con le torrette</figcaption></figure>
+        <figure><a class="zoom" href="img/onshape-gusci.jpg"><img src="img/onshape-gusci.jpg" alt="Sezione dei tre gusci concentrici con il dente di battuta" loading="lazy" style="aspect-ratio:1;object-fit:cover"></a><figcaption>Onshape · i tre gusci in sezione</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="galleria">
+      <div class="etichetta">galleria</div>
+      <h2>I render</h2>
+      <div class="galleria">
+        <figure><a class="zoom" href="img/render-2.jpg"><img src="img/render-2.jpg" alt="La cupola sulla roccia sotto il cielo stellato" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/render-1.jpg"><img src="img/render-1.jpg" alt="Primo piano della cupola aperta con il telescopio" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/render-6.jpg"><img src="img/render-6.jpg" alt="Cupola semiaperta in primo piano" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/render-4.jpg"><img src="img/render-4.jpg" alt="Cupola chiusa sul treppiede" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/render-3.jpg"><img src="img/render-3.jpg" alt="La cupola aperta vista dall'alto sulla roccia" loading="lazy"></a></figure>
+        <figure><a class="zoom" href="img/render-5.jpg"><img src="img/render-5.jpg" alt="La cupola di notte, controluce sotto le stelle" loading="lazy"></a></figure>
+      </div>
+      <p class="nota">Render di presentazione realizzati in Blender: non sono fotografie.</p>
+    </section>
+
+    <section id="scarica">
+      <div class="etichetta">scarica</div>
+      <h2>I file, liberi per tutti</h2>
+      <div class="file">
+        <h3>STL · pronti per lo slicer</h3>
+        <div class="riga"><div><b>Base «abbracciatore»</b><small>file di stampa di Matteo</small></div><span class="mis">282 × 164 × 224 mm</span><a class="scarica" href="stl/base-abbracciatore.stl" download>STL ↓</a></div>
+        <div class="riga"><div><b>Guscio esterno</b><small>file di stampa di Matteo</small></div><span class="mis">250 × 174 × 154 mm</span><a class="scarica" href="stl/guscio-esterno.stl" download>STL ↓</a></div>
+        <div class="riga"><div><b>Guscio medio</b><small>estratto dal modello STEP</small></div><span class="mis">239 × 166 × 151 mm</span><a class="scarica" href="stl/guscio-medio.stl" download>STL ↓</a></div>
+        <div class="riga"><div><b>Guscio interno</b><small>estratto dal modello STEP</small></div><span class="mis">222 × 155 × 144 mm</span><a class="scarica" href="stl/guscio-interno.stl" download>STL ↓</a></div>
+        <div class="riga"><div><b>Torrette delle cerniere</b><small>due pezzi, estratti dal modello STEP</small></div><span class="mis">48 × 33 × 95 mm</span><span><a class="scarica" href="stl/torretta-cerniera-1.stl" download>1 ↓</a> <a class="scarica" href="stl/torretta-cerniera-2.stl" download>2 ↓</a></span></div>
+        <h3>STEP · per modificarla nel CAD</h3>
+        <div class="riga"><div><b>Tutte le parti</b><small>le 11 parti del part studio, ingombri di riferimento compresi</small></div><span class="mis">1,2 MB</span><a class="scarica" href="step/cupola-telescopio-parti.step" download>STEP ↓</a></div>
+        <div class="riga"><div><b>Assieme</b><small>i tre gusci montati sulla base</small></div><span class="mis">3,3 MB</span><a class="scarica" href="step/cupola-telescopio-assieme.step" download>STEP ↓</a></div>
+        <h3>Tutto insieme</h3>
+        <div class="riga"><div><b>Archivio completo</b><small>STL, STEP, immagini e video</small></div><span class="mis">ZIP</span><a class="scarica" href="https://github.com/dinobaldi/cupola-telescopio/archive/refs/heads/main.zip">ZIP ↓</a></div>
+      </div>
+      <p class="nota">I pezzi estratti dal modello sono nella posizione che hanno nell'assieme: in slicer vanno girati e appoggiati sul piano.
+        Nel file STEP le parti <code>s50</code>, <code>Servo</code> e <code>Powerbank</code> sono solo ingombri di riferimento, non pezzi da stampare.</p>
+    </section>
+
+    <section id="stampa">
+      <div class="etichetta">stampa</div>
+      <h2>Indicazioni di partenza</h2>
+      <p class="testo">La cupola è un prototipo: questi valori sono un punto di partenza, non una ricetta già collaudata.</p>
+      <ul class="punti">
+        <li><b>Volume di stampa</b>: la base misura 282 mm, serve un piano di almeno 30 × 30 cm (oppure si divide il pezzo nel CAD); i gusci stanno sotto i 256 mm.</li>
+        <li><b>Materiale</b>: PLA per una prova al chiuso; per stare fuori meglio PETG o ASA, che reggono sole e calore.</li>
+        <li><b>Parametri</b>: strato 0,2 mm, 3–4 perimetri, riempimento 15–20 %, supporti dove servono.</li>
+        <li><b>Orientamento</b>: base e guscio esterno sono già orientati da Matteo; per gli altri due gusci usa lo stesso orientamento del guscio esterno.</li>
+        <li><b>Gioco tra i gusci</b>: 0,5 mm nel modello (<code>#Offset</code>); se la stampante è meno precisa, aumentalo nel file STEP o in Onshape.</li>
+        <li><b>Perni</b>: i gusci ruotano su due perni nelle torrette; scegli vite e dado misurando il foro sul modello.</li>
+      </ul>
+    </section>
+
+    <section id="licenza">
+      <div class="licenza">
+        <div class="etichetta">licenza e crediti</div>
+        <h2 style="margin-bottom:8px">Progetto di Matteo · CC BY 4.0</h2>
+        <p class="testo">Disegnata da <b><a href="https://github.com/Matteo-IDLab" target="_blank" rel="noopener">Matteo</a></b> per
+          <a href="https://id-lab.tech/" target="_blank" rel="noopener">ID Lab</a>, il nostro laboratorio di famiglia. Puoi stamparla, modificarla,
+          ridistribuirla e usarla anche per scopi commerciali, con licenza
+          <a href="https://creativecommons.org/licenses/by/4.0/deed.it" target="_blank" rel="noopener">Creative Commons Attribuzione 4.0</a>,
+          a patto di citare l'autore:</p>
+        <blockquote>Cupola per telescopio di Matteo (ID Lab), CC BY 4.0 — github.com/dinobaldi/cupola-telescopio</blockquote>
+        <p class="nota" style="margin:0">Le viste «chiusa», «a metà», «aperta», l'esploso e l'animazione sono generati in Blender dai file STL di questa pagina.
+          I nomi di prodotti citati appartengono ai rispettivi proprietari.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2025–2026 Matteo · <a href="https://id-lab.tech/">ID Lab</a></span>
+    <span><a href="https://github.com/dinobaldi/cupola-telescopio" target="_blank" rel="noopener">GitHub</a></span>
+  </footer>
+</div>
+</body>
+</html>
