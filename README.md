@@ -8,6 +8,17 @@ studente di 18 anni, per [ID Lab](https://id-lab.tech/), il laboratorio di famig
 
 ![La cupola chiusa sulla roccia, sotto il cielo stellato](img/render-2.jpg)
 
+## Stampata davvero
+
+Non è solo un render: il primo prototipo è stato stampato e provato sul telescopio a novembre 2025.
+
+| | | | |
+|---|---|---|---|
+| ![Foto: la cupola chiusa sul treppiede](img/foto-cupola-chiusa.jpg) | ![Foto: i gusci che si aprono davanti al telescopio](img/foto-cupola-aperta.jpg) | ![Foto: la cupola vista di lato](img/foto-gusci-di-lato.jpg) | ![Foto: la base mentre si stampa](img/foto-base-in-stampa.jpg) |
+| chiusa, sul treppiede | si apre | di lato | la base in stampa |
+
+I file di questo repository sono la versione successiva, rifinita in Onshape fino a febbraio 2026.
+
 ## Com'è fatta
 
 | | |
@@ -22,8 +33,9 @@ studente di 18 anni, per [ID Lab](https://id-lab.tech/), il laboratorio di famig
   sono variabili (`#Spessore = 5 mm`, `#Dente = 3,5 mm`, `#Offset = 0,5 mm`…), così si adatta facilmente.
 - Il modello prevede anche lo spazio per un **servomotore** e per un **power bank**, per l'apertura motorizzata.
 
-Il progetto è nato come scena in **Blender**, con i render e uno spot video montato in **DaVinci Resolve** (novembre 2025),
-ed è diventato un modello meccanico in **Onshape** tra gennaio e febbraio 2026.
+Il progetto è nato come scena in **Blender**, con i render e uno spot video montato in **DaVinci Resolve** (novembre 2025).
+Nello stesso mese è stato stampato il primo prototipo; il modello meccanico in **Onshape** è stato poi rifinito fino a
+febbraio 2026, quando sono stati preparati i pezzi finali.
 
 ![Esploso: base, torrette e i tre gusci](img/esploso.jpg)
 
@@ -55,10 +67,10 @@ sono solo **ingombri di riferimento** del telescopio e dei componenti, non pezzi
 
 ## Stampa: indicazioni di partenza
 
-Il progetto è un prototipo: questi valori sono un punto di partenza, non una ricetta già collaudata.
+I parametri del prototipo non sono riportati qui: questi valori sono un punto di partenza, non una ricetta collaudata.
 
-- **Volume di stampa**: la base misura 282 mm, quindi serve un piano di almeno 30 × 30 cm (oppure si divide il pezzo nel CAD);
-  i gusci stanno sotto i 256 mm.
+- **Volume di stampa**: il prototipo è stato stampato su un piano da 256 × 256 mm. I gusci finali ci stanno; la base
+  finale misura 282 mm: controlla nello slicer se entra, altrimenti dividila nel CAD.
 - **Materiale**: PLA va bene per una prova al chiuso; per stare fuori meglio **PETG** o **ASA**, che reggono sole e calore.
 - **Parametri**: strato 0,2 mm, 3–4 perimetri, riempimento 15–20 %, supporti dove servono (sporgenze delle cerniere e delle finestre).
 - **Orientamento**: la base e il guscio esterno sono già orientati come li ha preparati Matteo; per il guscio medio

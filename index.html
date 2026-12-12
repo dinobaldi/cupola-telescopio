@@ -67,6 +67,8 @@ a.zoom { display:block; cursor:zoom-in; }
 .linea { border-left:2px solid color-mix(in srgb,var(--accento) 55%,transparent); padding-left:18px; display:grid; gap:14px; margin-top:6px; }
 .linea div b { display:block; font-family:var(--mono); font-size:12px; color:var(--accento); letter-spacing:.08em; text-transform:uppercase; font-weight:500; }
 .linea div span { color:#c3ccd6; }
+.foto { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin-top:18px; }
+.foto img { aspect-ratio:3/4; object-fit:cover; }
 .galleria { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:18px; }
 .galleria img { aspect-ratio:16/9; object-fit:cover; }
 .file { display:grid; gap:10px; margin-top:16px; }
@@ -82,7 +84,7 @@ a.zoom { display:block; cursor:zoom-in; }
 footer { border-top:1px solid var(--bordo); margin-top:56px; padding:28px 0 40px; color:var(--tenue); font-size:13.5px;
   display:flex; flex-wrap:wrap; gap:12px 28px; justify-content:space-between; font-family:var(--mono); }
 footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:var(--accento); }
-@media (max-width:860px) { .tre, .galleria { grid-template-columns:repeat(2,minmax(0,1fr)); } .affianca { grid-template-columns:1fr; } }
+@media (max-width:860px) { .tre, .galleria, .foto { grid-template-columns:repeat(2,minmax(0,1fr)); } .affianca { grid-template-columns:1fr; } }
 @media (max-width:560px) { nav { display:none; } .tre, .due, .galleria { grid-template-columns:1fr; } .file .riga { grid-template-columns:1fr auto; } .file .mis { display:none; } }
 </style>
 </head>
@@ -90,7 +92,7 @@ footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:va
 <div class="contenitore">
   <header class="barra">
     <a class="marchio" href="https://id-lab.tech/"><img src="img/id-lab.svg" alt="">ID<span class="punto">·</span>LAB</a>
-    <nav aria-label="Sezioni"><a href="#com-e-fatta">com'è fatta</a><a href="#galleria">galleria</a><a href="#scarica">scarica</a><a href="#stampa">stampa</a></nav>
+    <nav aria-label="Sezioni"><a href="#stampata">stampata</a><a href="#com-e-fatta">com'è fatta</a><a href="#galleria">galleria</a><a href="#scarica">scarica</a><a href="#stampa">stampa</a></nav>
   </header>
 
   <main>
@@ -99,9 +101,10 @@ footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:va
       <h1>Una cupola<br><span class="grad">per il telescopio.</span></h1>
       <p class="sotto">Tre gusci stampati in 3D che si aprono come petali e proteggono uno <b>smart telescope compatto</b>
         lasciato all'aperto. Disegnata da <b>Matteo</b>, 18 anni: dalla prima scena in Blender al modello meccanico in Onshape.
-        Tutti i file sono liberi.</p>
+        Il prototipo è già stampato e provato sul telescopio; tutti i file sono liberi.</p>
       <div class="azioni">
         <a class="primario" href="#scarica">Scarica STL e STEP ↓</a>
+        <a href="#stampata">Foto del prototipo</a>
         <a href="https://github.com/dinobaldi/cupola-telescopio" target="_blank" rel="noopener">GitHub ↗</a>
         <a href="#licenza">CC BY 4.0</a>
       </div>
@@ -109,6 +112,21 @@ footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:va
         <video src="video/cupola-telescopio.mp4" poster="video/poster.jpg" controls muted playsinline preload="metadata"></video>
       </div>
       <div class="dida">lo spot della cupola, girato in Blender e montato in DaVinci Resolve · 1 minuto</div>
+    </section>
+
+    <section id="stampata">
+      <div class="etichetta">stampata davvero</div>
+      <h2>Non solo render: il prototipo</h2>
+      <p class="testo">La cupola esiste: il primo prototipo è uscito dalla stampante a novembre 2025 ed è stato montato
+        sul telescopio sul tavolo di casa. Qui sotto le foto: la cupola chiusa sul treppiede, i gusci che si aprono davanti al telescopio,
+        la cupola vista di lato e la base mentre si stampa.</p>
+      <div class="foto">
+        <figure><a class="zoom" href="img/foto-cupola-chiusa.jpg"><img src="img/foto-cupola-chiusa.jpg" alt="Foto: la cupola stampata in PLA grigio, chiusa, sul telescopio montato su un piccolo treppiede" loading="lazy"></a><figcaption><b>chiusa</b> · sul treppiede</figcaption></figure>
+        <figure><a class="zoom" href="img/foto-cupola-aperta.jpg"><img src="img/foto-cupola-aperta.jpg" alt="Foto: la cupola con i gusci in parte aperti e i pannelli della base ai lati del telescopio" loading="lazy"></a><figcaption><b>si apre</b> · i gusci ruotano</figcaption></figure>
+        <figure><a class="zoom" href="img/foto-gusci-di-lato.jpg"><img src="img/foto-gusci-di-lato.jpg" alt="Foto: la cupola stampata vista di lato, con i gusci uno sull'altro" loading="lazy"></a><figcaption><b>di lato</b> · gusci e base</figcaption></figure>
+        <figure><a class="zoom" href="img/foto-base-in-stampa.jpg"><img src="img/foto-base-in-stampa.jpg" alt="Foto: la base abbracciatore mentre viene stampata, dentro la stampante 3D" loading="lazy"></a><figcaption><b>in stampa</b> · la base</figcaption></figure>
+      </div>
+      <p class="nota">Foto del prototipo, novembre 2025. I file pubblicati qui sono la versione successiva, rifinita in Onshape fino a febbraio 2026.</p>
     </section>
 
     <section id="com-e-fatta">
@@ -143,9 +161,11 @@ footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:va
         <div class="linea">
           <div><b>novembre 2025 · Blender</b><span>L'idea prende forma in una scena 3D: il telescopio su un treppiede, una roccia, il cielo stellato,
             la cupola chiusa, aperta e a metà. Dai render nasce uno spot video montato in DaVinci Resolve.</span></div>
-          <div><b>gennaio–febbraio 2026 · Onshape</b><span>Dalla scena al progetto meccanico: un part studio con 344 operazioni,
-            variabili per gli spessori e i giochi, cerniere, sedi per servo e power bank, un assieme con i gusci vincolati sull'asse.</span></div>
-          <div><b>febbraio 2026 · stampa</b><span>I primi pezzi preparati per lo slicer: la base e il guscio esterno.</span></div>
+          <div><b>novembre 2025 · primo prototipo</b><span>I gusci e la base escono dalla stampante e la cupola viene provata sul telescopio:
+            si chiude, si apre, ci sta.</span></div>
+          <div><b>fino a febbraio 2026 · Onshape</b><span>Il progetto meccanico viene rifinito: un part studio con 344 operazioni,
+            variabili per gli spessori e i giochi, cerniere, sedi per servo e power bank, un assieme con i gusci vincolati sull'asse.
+            A febbraio i pezzi finali sono pronti per lo slicer.</span></div>
           <div><b>dicembre 2026 · open source</b><span>Tutti i file pubblicati con licenza libera, per chi vuole stamparla o migliorarla.</span></div>
         </div>
       </div>
@@ -193,9 +213,9 @@ footer a { color:var(--tenue); text-decoration:none; } footer a:hover { color:va
     <section id="stampa">
       <div class="etichetta">stampa</div>
       <h2>Indicazioni di partenza</h2>
-      <p class="testo">La cupola è un prototipo: questi valori sono un punto di partenza, non una ricetta già collaudata.</p>
+      <p class="testo">I parametri del prototipo non sono riportati qui: questi valori sono un punto di partenza, non una ricetta collaudata.</p>
       <ul class="punti">
-        <li><b>Volume di stampa</b>: la base misura 282 mm, serve un piano di almeno 30 × 30 cm (oppure si divide il pezzo nel CAD); i gusci stanno sotto i 256 mm.</li>
+        <li><b>Volume di stampa</b>: il prototipo è stato stampato su un piano da 256 × 256 mm; i gusci finali ci stanno, la base finale misura 282 mm: controlla nello slicer se entra, altrimenti dividila nel CAD.</li>
         <li><b>Materiale</b>: PLA per una prova al chiuso; per stare fuori meglio PETG o ASA, che reggono sole e calore.</li>
         <li><b>Parametri</b>: strato 0,2 mm, 3–4 perimetri, riempimento 15–20 %, supporti dove servono.</li>
         <li><b>Orientamento</b>: base e guscio esterno sono già orientati da Matteo; per gli altri due gusci usa lo stesso orientamento del guscio esterno.</li>
